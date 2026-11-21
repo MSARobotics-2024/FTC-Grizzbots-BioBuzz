@@ -22,8 +22,8 @@ dependencies {
     implementation 'com.rowanmcalpin.nextftc:ftc:0.6.2'
     // These implementations add PedroPathing - Jason
     implementation 'com.pedropathing:revhub:3.0.2'
-    implementation 'com.pedropathing:tuning:1.0.2'
+    implementation 'com.pedropathing:tuning:1.0.0'
     // This implementation adds Marrow - Jason
-    implementation 'com.skeletonarmyftc.marrow:core:1.2.2'
+    implementation 'com.skeletonarmyftc.marrow:core:1.2.5'
 }
 
