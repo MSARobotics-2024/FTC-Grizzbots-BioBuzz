@@ -11,21 +11,47 @@ public class Intake extends Subsystem {
     private MotorEx intake;
     private enum intakeStates {ON, OFF, REVERSE}
     private intakeStates intakeState;
+    public double intakeSpeed = 0.8;
 
     @Override
     public void initialize() {
         intake = new MotorEx("intake");
         intake.setPower(0);
+        intakeSpeed = 0.8;
     }
 
+    public Command speedUp() {
+        return new Command() {
+            @Override
+            public void start() {
+                intakeSpeed += 0.1;
+            }
+            @Override
+            public boolean isDone() {
+                return true;
+            }
+        };
+    }
+    public Command speedDown() {
+        return new Command() {
+            @Override
+            public void start() {
+                intakeSpeed -= 0.1;
+            }
+            @Override
+            public boolean isDone() {
+                return true;
+            }
+        };
+    }
     public Command toggleOn() {
         return new Command() {
             @Override
             public void start() {
                 if (intakeState == intakeStates.ON) {
-                    intake.setPower(0);
+                    intakeState = intakeStates.OFF;
                 } else {
-                    intake.setPower(1);
+                    intakeState = intakeStates.ON;
                 }
             }
             @Override
@@ -39,9 +65,9 @@ public class Intake extends Subsystem {
             @Override
             public void start() {
                 if (intakeState == intakeStates.REVERSE) {
-                    intake.setPower(0);
+                    intakeState = intakeStates.OFF;
                 } else {
-                    intake.setPower(-1);
+                    intakeState = intakeStates.REVERSE;
                 }
             }
             @Override
@@ -53,12 +79,12 @@ public class Intake extends Subsystem {
 
     @Override
     public void periodic() {
-        if (intake.getPower() == 0) {
-            intakeState = intakeStates.OFF;
-        } else if (intake.getPower() >0) {
-            intakeState = intakeStates.ON;
-        } else if (intake.getPower() < 0) {
-            intakeState = intakeStates.REVERSE;
+        if (intakeState ==  intakeStates.ON) {
+            intake.setPower(intakeSpeed);
+        } else if (intakeState == intakeStates.OFF) {
+            intake.setPower(0);
+        } else if (intakeState == intakeStates.REVERSE) {
+            intake.setPower(-intakeSpeed);
         }
     }
 }

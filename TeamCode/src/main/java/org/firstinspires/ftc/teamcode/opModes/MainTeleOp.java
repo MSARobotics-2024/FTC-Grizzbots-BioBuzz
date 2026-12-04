@@ -22,13 +22,15 @@ public class MainTeleOp extends NextFTCOpMode {
         DRIVE_TRAIN.teleOpDrive(()->-gamepad1.left_stick_y, ()->-gamepad1.left_stick_x, ()->-gamepad1.right_stick_x).invoke();
         gamepadManager.getGamepad1().getCircle().setPressedCommand(INTAKE::toggleOn);
         gamepadManager.getGamepad1().getTriangle().setPressedCommand(INTAKE::toggleReverse);
-        gamepadManager.getGamepad1().getLeftTrigger().setPressedCommand(CATAPULT::setLeftCatapultPower);
+        gamepadManager.getGamepad1().getDpadUp().setPressedCommand(INTAKE::speedUp);
+        gamepadManager.getGamepad1().getDpadDown().setPressedCommand(INTAKE::speedDown);
     }
     @Override
     public void onUpdate() {
-        CATAPULT.setLeftCatapultPower(gamepad1.left_trigger).invoke();
-        CATAPULT.setRightCatapultPower(gamepad1.right_trigger).invoke();
+        CATAPULT.setLeftCatapultPower(gamepad2.left_trigger).invoke();
+        CATAPULT.setRightCatapultPower(gamepad2.right_trigger).invoke();
         telemetry.addData("Positon", DRIVE_TRAIN.currentPosition);
+        telemetry.addData("Intake Power", INTAKE.intakeSpeed);
         telemetry.update();
     }
 }
